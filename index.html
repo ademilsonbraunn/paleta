@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paleta — Gerador de paletas de cores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">paleta<span class="dot">.</span></div>
+    <p class="tagline">extrai a alma de qualquer imagem</p>
+  </header>
+
+  <main>
+    <section class="upload-section">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" aria-label="Selecionar imagem">
+        <div class="drop-inner">
+          <div class="drop-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="drop-title">Arraste sua imagem aqui</p>
+          <p class="drop-sub">ou <span class="link-text" onclick="document.getElementById('fileInput').click()">clique para selecionar</span></p>
+          <p class="drop-formats">PNG · JPG · WebP · GIF</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-section" id="resultSection" aria-live="polite">
+      <div class="image-preview-wrap">
+        <img id="imgPreview" src="" alt="Imagem carregada" class="image-preview">
+        <button class="change-btn" onclick="document.getElementById('fileInput').click()">trocar imagem</button>
+      </div>
+
+      <div class="controls-row">
+        <label for="colorCount" class="control-label">número de cores</label>
+        <div class="slider-wrap">
+          <input type="range" id="colorCount" min="3" max="10" value="6" step="1" aria-label="Número de cores na paleta">
+          <span class="slider-val" id="countDisplay">6</span>
+        </div>
+      </div>
+
+      <div class="palette-strip" id="paletteStrip" role="list" aria-label="Paleta de cores"></div>
+
+      <div class="color-grid" id="colorGrid"></div>
+
+      <div class="export-section">
+        <p class="export-label">exportar paleta</p>
+        <div class="export-btns">
+          <button class="export-btn" onclick="exportAs('css')">
+            <span class="btn-icon">{ }</span> CSS variables
+          </button>
+          <button class="export-btn" onclick="exportAs('json')">
+            <span class="btn-icon">[ ]</span> JSON
+          </button>
+          <button class="export-btn" onclick="exportAs('hex')">
+            <span class="btn-icon">#</span> HEX list
+          </button>
+          <button class="export-btn copy-all-btn" id="copyAllBtn" onclick="copyExport()">
+            copiar
+          </button>
+        </div>
+        <pre class="export-output" id="exportOutput" aria-label="Código exportado"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>feito com Canvas API · zero dependências · <a href="https://github.com" target="_blank" rel="noopener">ver no GitHub</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <canvas id="canvas" style="display:none" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
